@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vurnima Babe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            user-select: none;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffafcc, #ffc8dd, #cdb4db, #a2d2ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Love particles container */
+        #love-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .love-particle {
+            position: absolute;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.8;
+        }
+        
+        /* Initial Page Styling */
+        #initial-page {
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .title {
+            font-size: 3rem;
+            color: #ff006e;
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 0 #ff99c8, 6px 6px 0 rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .main-button {
+            background: linear-gradient(to right, #ff006e, #ff99c8);
+            border: none;
+            border-radius: 50px;
+            padding: 25px 60px;
+            font-size: 2.5rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+        
+        .main-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 0, 110, 0.6);
+            background: linear-gradient(to right, #ff3385, #ffb3d9);
+        }
+        
+        .main-button:active {
+            transform: translateY(0);
+        }
+        
+        .main-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+            transition: all 0.5s ease;
+        }
+        
+        .main-button:hover::after {
+            transform: rotate(30deg) translate(10%, 10%);
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff006e;
+            font-size: 24px;
+            opacity: 0;
+            animation: float 5s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Mobile warning */
+        #mobile-warning {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            max-width: 90%;
+            margin: 0 auto;
+        }
+        
+        #mobile-warning h2 {
+            color: #ff006e;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        #mobile-warning p {
+            color: #333;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        /* Lovely Page Styling */
+        #lovely-page {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffcfe6, #ffd6e7, #ffebf3);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .lovely-title {
+            font-size: 4rem;
+            color: #ff006e;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0 #ff99c8;
+            padding: 0 20px;
+            z-index: 20;
+        }
+        
+        .image-container {
+            width: 600px;
+            height: 450px;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(255, 0, 110, 0.3);
+            border: 10px solid white;
+            position: relative;
+            z-index: 20;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #lovely-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 100px;
+            margin-top: 30px;
+            width: 100%;
+            z-index: 20;
+            position: relative;
+            min-height: 120px;
+        }
+        
+        .yes-button, .no-button {
+            border: none;
+            border-radius: 50px;
+            padding: 25px 60px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 20;
+            transform-origin: center;
+            min-width: 200px;
+        }
+        
+        .yes-button {
+            background: linear-gradient(to right, #4cc9f0, #4361ee);
+            color: white;
+            text-align: center;
+            z-index: 25;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .no-button {
+            background: linear-gradient(to right, #f72585, #b5179e);
+            color: white;
+            z-index: 30;
+            transition: all 0.3s ease;
+        }
+        
+        .yes-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(76, 201, 240, 0.6);
+        }
+        
+        .no-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(247, 37, 133, 0.6);
+        }
+        
+        .lovely-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .lovely-heart {
+            position: absolute;
+            color: #ff006e;
+            font-size: 30px;
+            opacity: 0;
+            animation: floatLove 8s linear infinite;
+        }
+        
+        @keyframes floatLove {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Screen shake animation */
+        @keyframes screenShake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+        
+        .shake {
+            animation: screenShake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        
+        /* Responsive styles */
+        @media only screen and (max-width: 1200px) {
+            .image-container {
+                width: 500px;
+                height: 400px;
+            }
+            
+            .buttons-container {
+                gap: 50px;
+            }
+        }
+        
+        @media only screen and (max-width: 1024px) {
+            #initial-page {
+                display: none;
+            }
+            
+            #mobile-warning {
+                display: block;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .main-button {
+                font-size: 1.8rem;
+                padding: 20px 40px;
+            }
+        }
+        
+        @media only screen and (max-width: 768px) {
+            #lovely-page {
+                display: none !important;
+            }
+            
+            .lovely-title {
+                font-size: 2.5rem;
+            }
+            
+            .image-container {
+                width: 90%;
+                height: 300px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .yes-button, .no-button {
+                font-size: 1.8rem;
+                padding: 20px 40px;
+            }
+        }
+        
+        /* Fullscreen styling */
+        .fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+        }
+        
+        /* NO button removed state */
+        .no-button-removed {
+            display: none !important;
+        }
+        
+        /* Floating YES.webp animation */
+        .floating-yes {
+            position: absolute;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUp 3s ease-out forwards;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Final state - YES button in original position */
+        .final-state .yes-button {
+            transform: scale(2) !important;
+            position: relative !important;
+            left: auto !important;
+            top: auto !important;
+            margin: 0 auto !important;
+        }
+        
+        .final-state .no-button {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Love particles container -->
+    <div id="love-particles"></div>
+    
+    <!-- Initial Page with the main button -->
+    <div id="initial-page">
+        <h1 class="title">For Vurnima Babe ❤️</h1>
+        <button class="main-button" id="main-button">Vurnima Babe... Please click the button</button>
+        <div class="hearts" id="hearts-container"></div>
+    </div>
+    
+    <!-- Mobile warning -->
+    <div id="mobile-warning">
+        <h2>📱 Mobile Device Detected</h2>
+        <p>Please open this page on a laptop or desktop computer for the best experience.</p>
+        <p>This interactive experience is designed for larger screens.</p>
+    </div>
+    
+    <!-- Lovely Page (hidden initially) -->
+    <div id="lovely-page">
+        <h2 class="lovely-title">For My Dearest Vurnima ❤️</h2>
+        
+        <div class="image-container">
+            <img id="lovely-image" src="emoji/hello.webp" alt="Hello Image" onerror="this.src='https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'">
+        </div>
+        
+        <div class="buttons-container">
+            <button class="yes-button" id="yes-button">YES</button>
+            <button class="no-button" id="no-button">NO</button>
+        </div>
+        
+        <div class="lovely-hearts" id="lovely-hearts-container"></div>
+    </div>
+    
+    <script>
+        // Check if device is mobile
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 1024;
+        }
+        
+        // Create love particles on mouse move
+        const particlesContainer = document.getElementById('love-particles');
+        let particleCount = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            if (isMobileDevice()) return;
+            
+            // Limit particle creation
+            if (particleCount > 100) {
+                const particles = document.querySelectorAll('.love-particle');
+                if (particles.length > 0) {
+                    particles[0].remove();
+                    particleCount--;
+                }
+            }
+            
+            // Create new particle
+            const particle = document.createElement('div');
+            particle.className = 'love-particle';
+            particle.innerHTML = '❤️';
+            particle.style.left = e.pageX + 'px';
+            particle.style.top = e.pageY + 'px';
+            particle.style.fontSize = (Math.random() * 25 + 15) + 'px';
+            particle.style.color = ['#ff006e', '#ff99c8', '#ff3385'][Math.floor(Math.random() * 3)];
+            
+            particlesContainer.appendChild(particle);
+            particleCount++;
+            
+            // Animate and remove particle
+            let opacity = 1;
+            let size = parseFloat(particle.style.fontSize);
+            const animate = () => {
+                opacity -= 0.02;
+                size += 0.5;
+                particle.style.opacity = opacity;
+                particle.style.fontSize = size + 'px';
+                particle.style.transform = `translate(-50%, -50%) scale(${size/20})`;
+                
+                if (opacity > 0) {
+                    requestAnimationFrame(animate);
+                } else {
+                    particle.remove();
+                    particleCount--;
+                }
+            };
+            
+            requestAnimationFrame(animate);
+        });
+        
+        // Create floating hearts
+        function createHearts(containerId, count) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add(containerId === 'hearts-container' ? 'heart' : 'lovely-heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        
+        // Main button functionality
+        document.getElementById('main-button').addEventListener('click', function() {
+            if (isMobileDevice()) {
+                document.getElementById('initial-page').style.display = 'none';
+                document.getElementById('mobile-warning').style.display = 'block';
+                return;
+            }
+            
+            document.getElementById('initial-page').style.display = 'none';
+            const lovelyPage = document.getElementById('lovely-page');
+            lovelyPage.style.display = 'flex';
+            document.body.classList.add('fullscreen');
+            lovelyPage.classList.add('fullscreen');
+            createHearts('lovely-hearts-container', 30);
+            lovelyPage.focus();
+            
+            // Reset to hello.webp when entering
+            memeIndex = 1;
+            document.getElementById('lovely-image').src = `emoji/hello.webp?t=${new Date().getTime()}`;
+        });
+        
+        // Initialize hearts on initial page
+        createHearts('hearts-container', 20);
+        
+        // Variables for the interactive functionality
+        let memeIndex = 1; // Start from 1.webp
+        let yesButtonSize = 1;
+        let noClickCount = 0;
+        const maxNoClicks = 10; // After 10 clicks, show nooption.webp
+        
+        // Preload all webp images to ensure they load properly
+        function preloadImages() {
+            // Preload 1-10.webp
+            for (let i = 1; i <= 10; i++) {
+                const img = new Image();
+                img.src = `emoji/${i}.webp`;
+            }
+            // Preload hello.webp
+            const helloImg = new Image();
+            helloImg.src = 'emoji/hello.webp';
+            // Preload yes.webp
+            const yesImg = new Image();
+            yesImg.src = 'emoji/yes.webp';
+            // Preload nooption.webp
+            const nooptionImg = new Image();
+            nooptionImg.src = 'emoji/nooption.webp';
+        }
+        
+        // Call preload on page load
+        window.addEventListener('load', preloadImages);
+        
+        // Function to create floating YES.webp
+        function createFloatingYes(count = 30) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const floatingYes = document.createElement('div');
+                    floatingYes.className = 'floating-yes';
+                    floatingYes.style.left = Math.random() * window.innerWidth + 'px';
+                    floatingYes.style.bottom = '0px';
+                    
+                    const img = document.createElement('img');
+                    img.src = `emoji/yes.webp?t=${new Date().getTime()}`;
+                    img.style.width = '60px';
+                    img.style.height = '60px';
+                    img.style.objectFit = 'contain';
+                    
+                    floatingYes.appendChild(img);
+                    document.body.appendChild(floatingYes);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        floatingYes.remove();
+                    }, 3000);
+                }, i * 100);
+            }
+        }
+        
+        // NO button functionality
+        document.getElementById('no-button').addEventListener('click', function(e) {
+            // Increment click count
+            noClickCount++;
+            
+            // Change the image to local WEBP meme (1.webp to 10.webp) from emoji folder
+            const imageElement = document.getElementById('lovely-image');
+            
+            if (noClickCount <= 10) {
+                // Show 1.webp to 10.webp for first 10 clicks
+                imageElement.src = `emoji/${memeIndex}.webp?t=${new Date().getTime()}`;
+                
+                // Increment meme index (cycle 1-10)
+                memeIndex = (memeIndex % 10) + 1;
+            }
+            
+            // Increase yes button size
+            const yesButton = document.getElementById('yes-button');
+            yesButtonSize += 0.2;
+            yesButton.style.transform = `scale(${yesButtonSize})`;
+            
+            // Move NO button to overlap YES button (creates overlapping effect)
+            const noButton = document.getElementById('no-button');
+            const overlapAmount = Math.min(noClickCount * 8, 100); // Gradually increase overlap
+            noButton.style.transform = `translateX(-${overlapAmount}px) translateY(-${overlapAmount/3}px)`;
+            noButton.style.zIndex = 30; // Keep NO button on top
+            
+            // NO button text in English only
+            const noButtonTexts = [
+                "Are you sure?", 
+                "Really?", 
+                "Think again!", 
+                "Please?", 
+                "Pretty please?",
+                "I'll be sad!",
+                "You're breaking my heart!",
+                "Just click YES!",
+                "Last chance!",
+                "Final warning!"
+            ];
+            
+            if (noClickCount <= noButtonTexts.length) {
+                this.textContent = noButtonTexts[noClickCount - 1];
+            }
+            
+            // Shake the screen
+            document.body.classList.add('shake');
+            setTimeout(() => {
+                document.body.classList.remove('shake');
+            }, 500);
+            
+            // Add a little shake to the image
+            imageElement.style.transform = 'rotate(5deg)';
+            setTimeout(() => {
+                imageElement.style.transform = 'rotate(-5deg)';
+                setTimeout(() => {
+                    imageElement.style.transform = 'rotate(0deg)';
+                }, 100);
+            }, 100);
+            
+            // Random background color change
+            const colors = ['#ffafcc', '#ffc8dd', '#cdb4db', '#a2d2ff', '#ffafb0', '#ffd6a5'];
+            document.body.style.background = `linear-gradient(135deg, ${colors[Math.floor(Math.random() * colors.length)]}, ${colors[Math.floor(Math.random() * colors.length)]})`;
+            
+            // Check if we've reached 10 clicks - show nooption.webp and keep YES button in position
+            if (noClickCount >= maxNoClicks) {
+                // Change image to nooption.webp
+                imageElement.src = `emoji/nooption.webp?t=${new Date().getTime()}`;
+                
+                // Remove NO button
+                this.classList.add('no-button-removed');
+                this.style.display = 'none';
+                
+                // Keep YES button in its original position but enlarged
+                const yesButton = document.getElementById('yes-button');
+                yesButton.style.transform = `scale(2)`;
+                yesButton.style.position = 'relative';
+                yesButton.style.left = 'auto';
+                yesButton.style.top = 'auto';
+                
+                // Add final state class
+                document.getElementById('lovely-page').classList.add('final-state');
+                
+                // Create floating YES.webp
+                createFloatingYes(30);
+                
+                // Change title
+                document.querySelector('.lovely-title').textContent = 'No Option Left! Click YES! ❤️';
+                
+                // Create heart explosion
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('lovely-heart');
+                        heart.innerHTML = '❤️';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.top = Math.random() * 100 + 'vh';
+                        heart.style.fontSize = (Math.random() * 40 + 30) + 'px';
+                        heart.style.animation = 'floatLove 2s linear forwards';
+                        document.getElementById('lovely-hearts-container').appendChild(heart);
+                        
+                        setTimeout(() => heart.remove(), 2000);
+                    }, i * 100);
+                }
+            }
+        });
+        
+        // Yes button functionality
+        document.getElementById('yes-button').addEventListener('click', function() {
+            // Change image to yes.webp
+            document.getElementById('lovely-image').src = `emoji/yes.webp?t=${new Date().getTime()}`;
+            
+            // Create floating YES.webp
+            createFloatingYes(50);
+            
+            // Change title
+            document.querySelector('.lovely-title').textContent = 'Yay! You Made The Right Choice! ❤️';
+            
+            // Create celebration hearts
+            const container = document.getElementById('lovely-hearts-container');
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('lovely-heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 40 + 30) + 'px';
+                    heart.style.animation = 'floatLove 3s linear forwards';
+                    container.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 50);
+            }
+            
+            // Reset button sizes and text if NO button still exists
+            const yesButton = document.getElementById('yes-button');
+            const noButton = document.getElementById('no-button');
+            
+            if (!noButton.classList.contains('no-button-removed')) {
+                yesButton.style.transform = 'scale(1)';
+                yesButton.style.marginTop = '0';
+                yesButtonSize = 1;
+                noButton.textContent = 'NO';
+                noButton.style.transform = 'translateX(0) translateY(0)';
+                noClickCount = 0;
+                memeIndex = 1;
+                
+                // Reset image to hello.webp
+                document.getElementById('lovely-image').src = `emoji/hello.webp?t=${new Date().getTime()}`;
+            } else {
+                // If NO button was removed, keep YES button in position but enlarged
+                // You can add additional celebration here
+            }
+            
+            // Reset background
+            document.body.style.background = 'linear-gradient(135deg, #ffafcc, #ffc8dd, #cdb4db, #a2d2ff)';
+            
+            // Show a cute message
+            setTimeout(() => {
+                alert("You've made Vurnima very happy! ❤️\nThank you for saying YES!");
+            }, 1000);
+        });
+        
+        // Prevent right-click
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+        
+        // Add some initial animation to the main button
+        const mainButton = document.getElementById('main-button');
+        setInterval(() => {
+            mainButton.style.boxShadow = `0 10px 30px rgba(255, 0, 110, ${0.3 + Math.random() * 0.3})`;
+        }, 1000);
+    </script>
+</body>
+</html>
